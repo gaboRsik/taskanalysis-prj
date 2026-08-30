@@ -7,22 +7,27 @@
   }
 }
 
-.card-header {
-  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
-  color: white;
-  
+/* Task list card headers: theme-aware neutral surface with a purple brand accent.
+   Uses background-color (not the `background` shorthand) so Bootstrap's
+   .bg-* utilities on other headers are not overpainted by a gradient image. */
+.task-header {
+  background-color: var(--card-header-bg);
+  color: var(--text-primary);
+  border-bottom: 1px solid var(--border-color);
+  border-left: 4px solid var(--card-header-accent);
+
   h6 {
     margin: 0;
   }
 }
 
 .list-group-item {
-  border-left: 3px solid #007bff;
+  border-left: 3px solid var(--primary-color);
   transition: all 0.2s;
-  
+
   &:hover {
-    background-color: #f8f9fa;
-    border-left-color: #0056b3;
+    background-color: var(--bg-hover);
+    border-left-color: var(--primary-hover);
   }
 }
 

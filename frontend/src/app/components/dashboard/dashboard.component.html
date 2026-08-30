@@ -37,6 +37,7 @@
                 class="badge ms-2"
                 [class.bg-secondary]="selectedTask.status === TaskStatus.NOT_STARTED"
                 [class.bg-warning]="selectedTask.status === TaskStatus.IN_PROGRESS"
+                [class.text-dark]="selectedTask.status === TaskStatus.IN_PROGRESS"
                 [class.bg-success]="selectedTask.status === TaskStatus.COMPLETED"
               >
                 {{ selectedTask.status }}
@@ -85,7 +86,7 @@
                 <span *ngIf="selectedTask.totalPlannedPoints || selectedTask.totalActualPoints" class="ms-2">
                   | <i class="bi bi-star"></i> Points:
                   <strong>{{ selectedTask.totalActualPoints || 0 }}</strong> / {{ selectedTask.totalPlannedPoints || 0 }}
-                  <span *ngIf="selectedTask.totalPlannedPoints && selectedTask.totalPlannedPoints > 0" class="badge bg-info ms-1">
+                  <span *ngIf="selectedTask.totalPlannedPoints && selectedTask.totalPlannedPoints > 0" class="badge bg-info text-dark ms-1">
                     {{ ((selectedTask.totalActualPoints || 0) / selectedTask.totalPlannedPoints * 100).toFixed(0) }}%
                   </span>
                 </span>

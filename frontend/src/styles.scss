@@ -18,18 +18,20 @@ body.light-theme {
   
   /* Text Colors */
   --text-primary: #212529;
-  --text-secondary: #6c757d;
+  --text-secondary: #495057;
   --text-muted: #adb5bd;
   --text-inverse: #ffffff;
-  
+
   /* Border Colors */
   --border-color: #dee2e6;
   --border-light: #e9ecef;
-  
+
   /* Card & Surface */
   --card-bg: #ffffff;
   --card-shadow: rgba(0, 0, 0, 0.1);
   --card-border: #dee2e6;
+  --card-header-bg: #f1f3f9;
+  --card-header-accent: #667eea;
   
   /* Input & Form */
   --input-bg: #ffffff;
@@ -73,6 +75,8 @@ body.dark-theme {
   --card-bg: #25293a;
   --card-shadow: rgba(0, 0, 0, 0.3);
   --card-border: #3a3f54;
+  --card-header-bg: #2f3447;
+  --card-header-accent: #8b9cf5;
   
   /* Input & Form */
   --input-bg: #2f3447;
@@ -115,8 +119,9 @@ body {
 
 .card-header,
 .card-footer {
-  background-color: var(--bg-secondary);
+  background-color: var(--card-header-bg);
   border-color: var(--border-color);
+  color: var(--text-primary);
 }
 
 /* Forms & Inputs */
