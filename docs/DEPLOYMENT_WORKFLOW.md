@@ -128,6 +128,8 @@ git diff
 
 ### 2.2. Commit & Push
 
+> ⚠️ **Commit előtt hozz létre feature ágat a friss `main`-ből:** `git switch main`, `git pull`, `git switch -c <ág>`. A közvetlenül a `main`-en készült commit a squash merge után elágazást okoz a `git pull`-nál.
+
 **Frontend változások:**
 ```powershell
 # Add frontend fájlok
@@ -168,12 +170,32 @@ git add .
 git commit -m "feat: Implement task statistics dashboard (frontend + backend)"
 ```
 
-**Push to GitHub:**
-```powershell
-# Push main branch-re
-git push origin main
+**Push to GitHub (PR-on keresztül):**
 
-# Ellenőrzés sikeres push után:
+A `main` ágat a `main-vedelem` ruleset védi: közvetlenül nem lehet rá pusholni, csak PR-ral és squash merge-dzsel változhat.
+
+```powershell
+# Feature ág a friss main-ből (a commit előtt)
+git switch main
+git pull
+git switch -c feat/task-filtering
+
+# ... git add / git commit, ahogy fent ...
+
+# Push a feature ágra
+git push -u origin feat/task-filtering
+
+# PR a main ágra
+gh pr create --base main --title "feat: Add new task filtering feature"
+
+# Átnézés után squash merge
+gh pr merge <szám> --squash --delete-branch
+
+# Helyi main frissítése
+git switch main
+git pull
+
+# Ellenőrzés sikeres merge után:
 # https://github.com/gaboRsik/taskanalysis-prj/commits/main
 ```
 
@@ -788,9 +810,14 @@ docker-compose up --build
 ### Git Workflow
 ```powershell
 git status
+git switch -c feat/your-feature
 git add .
 git commit -m "feat: Your feature description"
-git push origin main
+git push -u origin feat/your-feature
+gh pr create --base main --title "feat: Your feature description"
+gh pr merge <szám> --squash --delete-branch
+git switch main
+git pull
 ```
 
 ### AWS Deployment - Full Flow
@@ -891,7 +918,7 @@ docker exec taskanalysis-backend-prod curl -f http://localhost:8080/api/actuator
 
 ```
 1. LOKÁL → npm start / mvn spring-boot:run → TESZT
-2. GIT   → git add . → commit → push origin main
+2. GIT   → feature ág → commit → push → PR → squash merge → git pull (main)
 3. AWS   → ssh → git pull → docker build --no-cache → up -d
 4. TESZT → InPrivate mode → https://tasks.gaborsiknet.hu → TESZTELÉS
 ```

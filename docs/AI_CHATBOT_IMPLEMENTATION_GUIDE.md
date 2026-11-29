@@ -978,10 +978,21 @@ Add hozzá minden task card-hoz egy új gombot:
 ### 4.1. Git Commit & Push
 
 ```powershell
+# Feature ág (a main közvetlenül nem változtatható, csak PR-ral)
+git switch -c feat/ai-chatbot
+
 # Backend + Frontend változások
 git add .
 git commit -m "feat: Add AI-powered task performance chatbot (LangChain4j + Groq)"
-git push origin main
+git push -u origin feat/ai-chatbot
+
+# PR a main ágra, átnézés után squash merge
+gh pr create --base main --title "feat: Add AI-powered task performance chatbot (LangChain4j + Groq)"
+gh pr merge <szám> --squash --delete-branch
+
+# Helyi main frissítése
+git switch main
+git pull
 ```
 
 ### 4.2. AWS Environment Setup

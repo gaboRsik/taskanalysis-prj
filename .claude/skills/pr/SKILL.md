@@ -1,6 +1,6 @@
 ---
 name: pr
-description: Elkészült fejlesztés lezárása Pull Requesttel - feature ág, ellenőrzés, commit, push, PR létrehozása a main ágra, majd rákérdezés a merge-re. Használd, amikor egy nagyobb fejlesztés (új funkció, viselkedést változtató hibajavítás, migráció, több fájlt érintő módosítás) elkészült, vagy amikor a felhasználó PR-t kér.
+description: Elkészült fejlesztés lezárása Pull Requesttel - feature ág, ellenőrzés, commit, push, PR létrehozása a main ágra, majd rákérdezés a merge-re. Használd, amikor egy nagyobb fejlesztés (új funkció, viselkedést változtató hibajavítás, migráció, több fájlt érintő módosítás) elkészült, amikor a felhasználó PR-t kér, vagy amikor egy kisebb változtatásnál (elírás, egy-két soros javítás, dokumentáció) a felhasználó commitot kér, mert a main közvetlenül nem változtatható.
 argument-hint: "[rövid leírás a változásról]"
 ---
 
