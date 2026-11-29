@@ -119,3 +119,6 @@ Thumbs.db
 # Claude Code personal files
 .claude/settings.local.json
 CLAUDE.local.md
+
+# Playwright MCP output (screenshots, snapshots)
+.playwright-mcp/
