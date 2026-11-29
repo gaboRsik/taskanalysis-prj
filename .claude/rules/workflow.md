@@ -21,5 +21,6 @@
 ## Git
 - Commit üzenet: Conventional Commits formátum, angolul (`feat: ...`, `fix: ...`, `docs: ...`, `refactor: ...`, `test: ...`, `chore: ...`). Egy commit egy logikai változtatást tartalmazzon.
 - **Nagyobb fejlesztésnél** (új funkció, viselkedést változtató hibajavítás, Flyway migráció, új függőség, vagy 3-nál több fájlt érintő módosítás) a munka végén kérdezés nélkül futtasd végig a `pr` skillt: feature ág, ellenőrzés, commit, push, PR a `main` ágra. A felhasználótól csak azt kérdezd meg, hogy mergeld-e.
-- Kisebb változtatásnál (elírás, egy-két soros javítás, dokumentáció) csak kérésre commitolj.
-- Soha ne pusholj közvetlenül a `main` ágra, ne használj force pusht, és ne mergelj kifejezett jóváhagyás nélkül.
+- Kisebb változtatásnál (elírás, egy-két soros javítás, dokumentáció) csak kérésre commitolj. Ilyenkor is feature ágon dolgozz, és PR-rel vidd a `main`-re (a `pr` skill), mert a `main` közvetlenül nem változtatható.
+- A `main` ágat a GitHubon a `main-vedelem` ruleset védi: csak PR-on keresztül változhat, a force push és a törlés tiltott, és csak squash merge engedélyezett. Merge kizárólag `gh pr merge <szám> --squash --delete-branch` paranccsal, `--merge` vagy `--rebase` nélkül.
+- Soha ne pusholj közvetlenül a `main` ágra, ne használj force pusht, és ne mergelj kifejezett jóváhagyás nélkül. Ha a GitHub elutasít egy pusht vagy merge-et, ne próbáld megkerülni (más merge-mód, a ruleset kikapcsolása, bypass), hanem állj meg, és jelezd a felhasználónak.
