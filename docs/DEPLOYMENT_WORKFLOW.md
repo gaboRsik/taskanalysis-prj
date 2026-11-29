@@ -128,6 +128,8 @@ git diff
 
 ### 2.2. Commit & Push
 
+> ⚠️ **Commit előtt hozz létre feature ágat a friss `main`-ből:** `git switch main`, `git pull`, `git switch -c <ág>`. A közvetlenül a `main`-en készült commit a squash merge után elágazást okoz a `git pull`-nál.
+
 **Frontend változások:**
 ```powershell
 # Add frontend fájlok
