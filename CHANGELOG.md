@@ -20,6 +20,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Moving a template to a category that already has a template with the same name now returns a `400` conflict message instead of failing on the database unique constraint
 - Changing only the case or accents of a template name in the same category no longer fails with a false name conflict
 - `PUT /templates/{id}` business and not-found error messages are now in Hungarian (validation messages are unchanged)
+- Task card headers on the Tasks page are readable in both themes: a theme-aware neutral surface replaces the fixed purple gradient, and the header outline buttons (export, AI, points, edit, delete) reach at least 4.5:1 contrast at rest, on hover and on keyboard focus
+- Card headers and footers app-wide use the new theme-aware `--card-header-bg` and now separate from the card body in dark mode; the admin tags and template card headers follow the theme as well
+- Light-theme secondary text (`--text-secondary`) is darker (`#495057`) for readability on tinted surfaces
+- `bg-info` and `bg-warning` badges use dark text in both themes
 
 ### Security
 - `POST /auth/forgot-password` and `POST /auth/reset-password` share a strict limit of 5 requests / 15 minutes / IP
