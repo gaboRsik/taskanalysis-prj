@@ -7,22 +7,103 @@
   }
 }
 
-.card-header {
-  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
-  color: white;
-  
+/* Task list card headers: theme-aware neutral surface with a purple brand accent.
+   Uses background-color (not the `background` shorthand) so Bootstrap's
+   .bg-* utilities on other headers are not overpainted by a gradient image. */
+.task-header {
+  background-color: var(--card-header-bg);
+  color: var(--text-primary);
+  border-bottom: 1px solid var(--border-color);
+  border-left: 4px solid var(--card-header-accent);
+
   h6 {
     margin: 0;
+  }
+
+  /* Outline buttons: each variant picks its theme token, then one shared rule
+     maps it onto the Bootstrap 5.3 button variables (no !important). The filled
+     hover/active state uses --text-inverse (white on the dark light-theme fill,
+     dark on the light dark-theme fill). */
+  .btn-outline-success { --header-btn: var(--header-btn-success); }
+  .btn-outline-danger { --header-btn: var(--header-btn-danger); }
+  .btn-outline-info { --header-btn: var(--header-btn-info); }
+  .btn-outline-primary { --header-btn: var(--header-btn-primary); }
+  .btn-outline-purple { --header-btn: var(--header-btn-purple); }
+
+  .btn-outline-success,
+  .btn-outline-danger,
+  .btn-outline-info,
+  .btn-outline-primary,
+  .btn-outline-purple {
+    --bs-btn-color: var(--header-btn);
+    --bs-btn-border-color: var(--header-btn);
+    --bs-btn-hover-color: var(--text-inverse);
+    --bs-btn-hover-bg: var(--header-btn);
+    --bs-btn-hover-border-color: var(--header-btn);
+    --bs-btn-active-color: var(--text-inverse);
+    --bs-btn-active-bg: var(--header-btn);
+    --bs-btn-active-border-color: var(--header-btn);
+    --bs-btn-disabled-color: var(--header-btn);
+    --bs-btn-disabled-border-color: var(--header-btn);
+  }
+
+  /* The global `body.dark-theme .btn-outline-primary` rule in styles.scss sets
+     these properties directly, bypassing the variables. Re-bind them here
+     (higher specificity, no !important). Every state Bootstrap styles must be
+     re-bound too, or the rest color would sit on the filled background. */
+  .btn-outline-primary {
+    color: var(--bs-btn-color);
+    border-color: var(--bs-btn-border-color);
+
+    &:hover,
+    &:focus-visible {
+      color: var(--bs-btn-hover-color);
+      background-color: var(--bs-btn-hover-bg);
+      border-color: var(--bs-btn-hover-border-color);
+    }
+
+    &:active {
+      color: var(--bs-btn-active-color);
+      background-color: var(--bs-btn-active-bg);
+      border-color: var(--bs-btn-active-border-color);
+    }
+  }
+
+  /* Filled states (hover, keyboard focus, active) use the dark gradient start,
+     so the white label stays >= 4.5:1 even where the gradient is not painted. */
+  .btn-outline-purple {
+    --bs-btn-hover-color: var(--header-btn-purple-hover-text);
+    --bs-btn-hover-bg: var(--header-btn-purple-gradient-start);
+    --bs-btn-hover-border-color: var(--header-btn-purple-gradient-start);
+    --bs-btn-active-color: var(--header-btn-purple-hover-text);
+    --bs-btn-active-bg: var(--header-btn-purple-gradient-start);
+    --bs-btn-active-border-color: var(--header-btn-purple-gradient-start);
+
+    &:hover:not(:disabled) {
+      background-image: linear-gradient(
+        135deg,
+        var(--header-btn-purple-gradient-start) 0%,
+        var(--header-btn-purple-gradient-end) 100%
+      );
+      transform: translateY(-1px);
+      box-shadow: 0 2px 8px var(--header-btn-purple-shadow);
+    }
+
+    &:disabled {
+      /* Dimmer than active, but the label stays readable (>= 3:1) */
+      --bs-btn-disabled-opacity: 0.75;
+      cursor: not-allowed;
+    }
   }
 }
 
 .list-group-item {
-  border-left: 3px solid #007bff;
+  border-left: 3px solid var(--primary-color);
   transition: all 0.2s;
-  
+
   &:hover {
-    background-color: #f8f9fa;
-    border-left-color: #0056b3;
+    background-color: var(--bg-hover);
+    border-left-color: var(--primary-hover);
   }
 }
 
@@ -34,24 +115,6 @@
 .btn-sm {
   padding: 0.25rem 0.5rem;
   font-size: 0.875rem;
-}
-
-.btn-outline-purple {
-  color: #667eea;
-  border-color: #667eea;
-  
-  &:hover:not(:disabled) {
-    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
-    color: white;
-    border-color: #667eea;
-    transform: translateY(-1px);
-    box-shadow: 0 2px 8px rgba(102, 126, 234, 0.3);
-  }
-  
-  &:disabled {
-    opacity: 0.5;
-    cursor: not-allowed;
-  }
 }
 
 .subtask-tags {
